@@ -82,12 +82,12 @@ La consulta 1 (combinaciones agrupadas por producto) no se usa.
 - [x] **F1-2:** Método `getFormExportacionStock()` con su sección y el switch, añadido a `renderForm()`. (2026-12-15, 481a53c)
 - [ ] **F1-3:** Prueba: el switch se guarda y se recupera On/Off.
 
-## [ ] Fase 2: Opción en el listado de productos y ruta de descarga
+## [~] Fase 2: Opción en el listado de productos y ruta de descarga
 
-- [ ] **F2-1:** Hook `displayDashboardToolbarIcons` en `$_hooks` y método que pinta el enlace
-  (solo en `AdminProducts` y con el interruptor activo).
-- [ ] **F2-2:** `config/routes.yml` y `ExportacionStockController::exportarAction()` con permiso de lectura
-  de Productos y comprobación del interruptor (de momento puede devolver un `.xlsx` vacío, para probar el circuito).
+- [~] **F2-1:** Hook `displayDashboardToolbarIcons` en `$_hooks` y método que pinta el enlace
+  (solo en `AdminProducts` y con el interruptor activo). _Hecho (cb19457), pendiente de probar._
+- [~] **F2-2:** `config/routes.yml` y `ExportacionStockController::exportarAction()` con permiso de lectura
+  de Productos y comprobación del interruptor (de momento puede devolver un `.xlsx` vacío, para probar el circuito). _Hecho (cb19457), pendiente de probar._
 - [ ] **F2-3:** Prueba: con el switch Off no aparece y la ruta se niega; con On aparece y descarga;
   un empleado sin acceso a Productos no puede descargar.
 

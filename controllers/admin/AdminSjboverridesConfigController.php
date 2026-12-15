@@ -654,7 +654,7 @@ use \Sjboverrides\SJB_PSTools;
                     'form_group_class' => 'grupo-clearcache ',
                     'type'             => 'switch',
                     'label'            => 'Vaciar la cache de Prestashop',
-                    'desc'             => sprintf('<em style="color:#001">%1$s</em>', $this->l('Si cambias el metodo de regeneración de imagenes puede que tengas que vaciar el cache. Puedes hacerlo desde aquí o bien desde las opciones de Prestashop.')),
+                    'desc'             => sprintf('<em style="color:#001">%1$s</em>', $this->l('Vacía la caché de PrestaShop: Smarty, XML, CSS/JS y Symfony (rutas). Hazlo tras cambiar el método de regeneración de imágenes o tras actualizar el módulo. La primera página después puede tardar unos segundos mientras se reconstruye.')),
                     'name'             => 'module_cache_clear',
                     'values'           => [
                         [
@@ -795,6 +795,8 @@ use \Sjboverrides\SJB_PSTools;
         \Tools::clearSmartyCache();
         \Tools::clearXMLCache();
         \Media::clearCache();
+        // Caché de Symfony (rutas, contenedor). Se borra al final de la petición (register_shutdown_function).
+        \Tools::clearSf2Cache();
         \Tools::generateIndex();
         $this->module::debug('cache prestashop borrado', 2);
     }
