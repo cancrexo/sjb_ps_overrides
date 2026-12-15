@@ -91,6 +91,10 @@ use \Sjboverrides\SJB_PSTools;
             if (!isset($this->config['general_hookmaintenance200'])) {
                 $this->config['general_hookmaintenance200'] = 0;
             }
+            // Exportación de stock (instalaciones previas a esta opción)
+            if (!isset($this->config['general_hookexportacionstock'])) {
+                $this->config['general_hookexportacionstock'] = 0;
+            }
 
             foreach($this->config as $key=> $previo) {
                 $valor =\Tools::getValue($key, $previo); // getValue($key, $default_value)
@@ -186,6 +190,10 @@ use \Sjboverrides\SJB_PSTools;
         if (!isset($this->config['general_hookmaintenance200'])) {
             $this->config['general_hookmaintenance200'] = 0;
         }
+        // Exportación de stock (instalaciones previas a esta opción)
+        if (!isset($this->config['general_hookexportacionstock'])) {
+            $this->config['general_hookexportacionstock'] = 0;
+        }
         $apagarSiAjeno = [
             'front'        => 'general_hookmaintenance200',
             'pedidos'      => 'general_hookorderhistoryactive',
@@ -222,6 +230,7 @@ use \Sjboverrides\SJB_PSTools;
                 $this->getFormOverrideManufacturer(),
                 $this->getFormOverrideMaintenance(),
                 $this->getFormOverrideClientes(),
+                $this->getFormExportacionStock(),
                 // $this->getFormOverrideReinstalls(),
                 $this->getFormDebug(),
             ]
@@ -572,6 +581,46 @@ use \Sjboverrides\SJB_PSTools;
                         ],
                         [
                             'id'    => 'clientes_off',
+                            'value' => 0,
+                            'label' => $this->l('Off'),
+                        ],
+                    ],
+                ],
+            ],
+            'submit' => [
+                'title' => $this->l('Save'),
+                'name'  => 'sjbSubmitConfig',
+                'class' => 'sjbsubmit btn btn-default pull-right',
+            ],
+        ];
+
+        return ['form' => $form];
+    }
+
+    /**
+     * Exportación de stock: interruptor de la opción en Catálogo > Productos.
+     */
+    protected function getFormExportacionStock()
+    {
+        $form = [
+            'legend' => [
+                'title' => $this->l('Exportación de stock'),
+                'icon'  => 'icon-download',
+            ],
+            'input'  => [
+                [
+                    'type'   => 'switch',
+                    'label'  => $this->l('Exportación de stock'),
+                    'desc'   => $this->l('Si está ON, en Catálogo > Productos (menú del engranaje) aparece la opción de exportar el stock valorado a Excel.'),
+                    'name'   => 'general_hookexportacionstock',
+                    'values' => [
+                        [
+                            'id'    => 'exportacion_stock_on',
+                            'value' => 1,
+                            'label' => $this->l('On'),
+                        ],
+                        [
+                            'id'    => 'exportacion_stock_off',
                             'value' => 0,
                             'label' => $this->l('Off'),
                         ],

@@ -62,6 +62,9 @@ class sjboverrides extends Module implements WidgetInterface
         // Página de mantenimiento: 200 en lugar de 503
         'hook_maintenance_200'          => [0],
 
+        // Exportación de stock a Excel desde Catálogo > Productos
+        'hook_exportacion_stock'        => [0],
+
         'url_rewrite'                   => [0], // si o hook esta activado
         'debug_enabled'                 => [1],
         'remove_data'                   => [1],
