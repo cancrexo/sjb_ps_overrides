@@ -76,29 +76,30 @@ La consulta 1 (combinaciones agrupadas por producto) no se usa.
   (una función que escribe una hoja de detalle, reutilizada para las dos, y la hoja `totales`).
 - `upgrade_module_2_5_0()` (la exige PrestaShop).
 
-## [~] Fase 1: Interruptor «Exportación de stock»
+## [x] Fase 1: Interruptor «Exportación de stock»
 
 - [x] **F1-1:** Clave `hook_exportacion_stock` en `$default_config` y valor 0 si falta (`postProcess` y `renderForm`). (2026-12-15, 481a53c)
 - [x] **F1-2:** Método `getFormExportacionStock()` con su sección y el switch, añadido a `renderForm()`. (2026-12-15, 481a53c)
-- [ ] **F1-3:** Prueba: el switch se guarda y se recupera On/Off.
+- [x] **F1-3:** Prueba: el switch se guarda y se recupera On/Off. (2026-12-15, 481a53c)
 
-## [~] Fase 2: Opción en el listado de productos y ruta de descarga
+## [x] Fase 2: Opción en el listado de productos y ruta de descarga
 
-- [~] **F2-1:** Hook `displayDashboardToolbarIcons` en `$_hooks` y método que pinta el enlace
-  (solo en `AdminProducts` y con el interruptor activo). _Hecho (cb19457), pendiente de probar._
-- [~] **F2-2:** `config/routes.yml` y `ExportacionStockController::exportarAction()` con permiso de lectura
-  de Productos y comprobación del interruptor (de momento puede devolver un `.xlsx` vacío, para probar el circuito). _Hecho (cb19457), pendiente de probar._
-- [ ] **F2-3:** Prueba: con el switch Off no aparece y la ruta se niega; con On aparece y descarga;
-  un empleado sin acceso a Productos no puede descargar.
+- [x] **F2-1:** Hook `displayDashboardToolbarIcons` en `$_hooks` y método que pinta el enlace
+  (solo en `AdminProducts` y con el interruptor activo). (2026-12-15, cb19457)
+- [x] **F2-2:** `config/routes.yml` y `ExportacionStockController::exportarAction()` con permiso de lectura
+  de Productos y comprobación del interruptor (de momento puede devolver un `.xlsx` vacío, para probar el circuito). (2026-12-15, cb19457)
+- [x] **F2-3:** Prueba: con el switch Off no aparece y la ruta se niega; con On aparece y descarga;
+  un empleado sin acceso a Productos no puede descargar. (2026-12-15, cb19457)
+- [x] **F2-4:** Extra: la opción «Vaciar la cache de Prestashop» del módulo vacía también la caché de Symfony (rutas). (2026-12-15, e373acd)
 
-## [ ] Fase 3: Generación del Excel
+## [~] Fase 3: Generación del Excel
 
-- [ ] **F3-1:** Clase `src/ExportacionStock.php`: consulta de simples (con `% iva`).
-- [ ] **F3-2:** Consulta de combinaciones (con `% iva`).
-- [ ] **F3-3:** Generación del `.xlsx`: hojas `totales`, `simples` y `combinaciones`; cabeceras,
-  filas en rojo con stock negativo, fila de totales en cada hoja de detalle.
-- [ ] **F3-4:** Prueba con datos reales: totales que cuadran entre hojas, nombres con tildes y eñes,
-  stock 0 y negativo, combinaciones con coste propio y con coste 0, productos al 21 %, 10 % y sin regla.
+- [~] **F3-1:** Clase `src/ExportacionStock.php`: consulta de simples (con `% iva`). _Hecho y probado, pendiente de commit._
+- [~] **F3-2:** Consulta de combinaciones (con `% iva`). _Hecho y probado, pendiente de commit._
+- [~] **F3-3:** Generación del `.xlsx`: hojas `totales`, `simples` y `combinaciones`; cabeceras,
+  filas en rojo con stock negativo, fila de totales en cada hoja de detalle. _Hecho y probado, pendiente de commit._
+- [~] **F3-4:** Prueba con datos reales: totales que cuadran entre hojas, nombres con tildes y eñes,
+  stock 0 y negativo, combinaciones con coste propio y con coste 0, productos al 21 %, 10 % y sin regla. _Probado en remoto (exportaciones 11:43, 11:47 y 11:48), pendiente de commit._
 
 ## [ ] Fase 4: Cierre de la 2.5.0
 

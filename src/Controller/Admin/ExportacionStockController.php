@@ -1,7 +1,6 @@
 <?php
 /**
  * Descarga de la exportación de stock (Excel) desde Catálogo > Productos.
- * De momento devuelve un libro de prueba; la generación real es la Fase 3.
  *
  * @author Daniel "Cancrexo" Prol <cancrexo@gmail.com>
  */
@@ -9,17 +8,17 @@
 namespace Sjboverrides\Controller\Admin;
 
 use Module;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
 use PrestaShopBundle\Security\Annotation\AdminSecurity;
+use Sjboverrides\ExportacionStock;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExportacionStockController extends FrameworkBundleAdminController {
 
     /**
-     * Devuelve el Excel de stock. De momento un libro de prueba.
+     * Devuelve el Excel de stock.
      *
      * @AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute="admin_product_catalog")
      *
@@ -34,8 +33,7 @@ class ExportacionStockController extends FrameworkBundleAdminController {
             return $this->redirectToRoute('admin_product_catalog');
         }
 
-        $spreadsheet = new Spreadsheet();
-        $spreadsheet->getActiveSheet()->setCellValue('A1', 'Exportación de stock: pendiente (Fase 3)');
+        $spreadsheet = (new ExportacionStock())->generarLibro();
 
         $filename = 'stock-' . date('Ymd-Hi') . '.xlsx';
         $response = new StreamedResponse(function () use ($spreadsheet) {
