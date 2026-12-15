@@ -32,6 +32,7 @@ class sjboverrides extends Module implements WidgetInterface
     protected $_hooks = [
         'actionAdminControllerSetMedia',
         'displayBackOfficeHeader',
+        'displayDashboardToolbarIcons',
         // 'actionFrontControllerSetMedia',
         // 'actionFrontControllerInitAfter',
         // 'actionFrontControllerSetVariables'
@@ -600,6 +601,44 @@ class sjboverrides extends Module implements WidgetInterface
             ]);
             $this->context->controller->addJS($this->_path . 'views/admin/list-invert-selection.js');
         }
+    }
+
+    /**
+     * Enlace «Exportar stock (Excel)» en el menú del engranaje de Catálogo > Productos.
+     * Solo se pinta en AdminProducts y con el interruptor activo.
+     *
+     * @param array $params
+     * @return string
+     */
+    public function hookDisplayDashboardToolbarIcons($params){
+        $ctrlName = isset($this->context->controller->controller_name)
+            ? (string) $this->context->controller->controller_name
+            : '';
+        if ($ctrlName !== 'AdminProducts') {
+            return '';
+        }
+        if (!(bool) $this->getSingleData('general', 'hook_exportacion_stock')) {
+            return '';
+        }
+
+        // Si la ruta aún no está en la caché, getAdminLink lanza y no debe romper el listado.
+        try {
+            $url = $this->context->link->getAdminLink(
+                'AdminProducts',
+                true,
+                ['route' => 'sjboverrides_exportar_stock']
+            );
+        } catch (\Exception $e) {
+            static::debug(
+                'Exportar stock: no se pudo generar la URL. ' . $e->getMessage() . ' Vaciar la caché de PrestaShop.',
+                3
+            );
+            return '';
+        }
+
+        return '<a class="dropdown-item" id="sjb-exportar-stock" href="'
+            . htmlspecialchars($url, ENT_QUOTES, 'UTF-8')
+            . '">' . $this->l('Exportar stock (Excel)') . '</a>';
     }
 
     /**

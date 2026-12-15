@@ -1,0 +1,6 @@
+sjboverrides_exportar_stock:
+  path: sjboverrides/exportar-stock
+  methods: [GET]
+  defaults:
+    _controller: 'Sjboverrides\Controller\Admin\ExportacionStockController::exportarAction'
+    _legacy_controller: AdminProducts

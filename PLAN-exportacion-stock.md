@@ -78,8 +78,8 @@ La consulta 1 (combinaciones agrupadas por producto) no se usa.
 
 ## [~] Fase 1: Interruptor «Exportación de stock»
 
-- [~] **F1-1:** Clave `hook_exportacion_stock` en `$default_config` y valor 0 si falta (`postProcess` y `renderForm`). _Hecho, pendiente de commit._
-- [~] **F1-2:** Método `getFormExportacionStock()` con su sección y el switch, añadido a `renderForm()`. _Hecho, pendiente de commit._
+- [x] **F1-1:** Clave `hook_exportacion_stock` en `$default_config` y valor 0 si falta (`postProcess` y `renderForm`). (2026-12-15, 481a53c)
+- [x] **F1-2:** Método `getFormExportacionStock()` con su sección y el switch, añadido a `renderForm()`. (2026-12-15, 481a53c)
 - [ ] **F1-3:** Prueba: el switch se guarda y se recupera On/Off.
 
 ## [ ] Fase 2: Opción en el listado de productos y ruta de descarga
