@@ -101,15 +101,15 @@ La consulta 1 (combinaciones agrupadas por producto) no se usa.
 - [x] **F3-4:** Prueba con datos reales: totales que cuadran entre hojas, nombres con tildes y eñes,
   stock 0 y negativo, combinaciones con coste propio y con coste 0, productos al 21 %, 10 % y sin regla. Probado en remoto (exportaciones 11:43, 11:47 y 11:48). (2026-12-15, 960045d)
 
-## [~] Fase 4: Cierre de la 2.5.0
+## [x] Fase 4: Cierre de la 2.5.0
 
-- [~] **F4-1:** `upgrade-2.5.0.php`: registra `displayDashboardToolbarIcons`, añade la clave al JSON si falta y vacía la caché de Symfony (`Tools::clearSf2Cache()`) para que la ruta quede lista sin paso manual. _Hecho y commiteado (6d0dfc9), pendiente de probar en F4-3._
+- [x] **F4-1:** `upgrade-2.5.0.php`: registra `displayDashboardToolbarIcons`, añade la clave al JSON si falta y vacía la caché de Symfony (`Tools::clearSf2Cache()`) para que la ruta quede lista sin paso manual. (2026-12-15, 6d0dfc9)
 - [x] **F4-2:** Versión 2.5.0 en `sjboverrides.php`, CHANGELOG e «Info de módulo». (2026-12-15, 6d0dfc9)
-- [~] **F4-4:** Aviso de confirmación antes de exportar: «se exporta todo el stock de la tienda, sin tener
+- [x] **F4-4:** Aviso de confirmación antes de exportar: «se exporta todo el stock de la tienda, sin tener
   en cuenta los filtros del listado». Línea en el CHANGELOG 2.5.0, sin cambiar la versión.
-  _Hecho y probado (Cancelar no exporta; Aceptar descarga el Excel), pendiente de commit._
-- [ ] **F4-3:** Prueba de actualización desde la 2.4.4 (menú con «2.4.4 ⟳ 2.5.0» y, tras actualizar, 2.5.0),
-  incluido el aviso de F4-4.
+  Probado: Cancelar no exporta; Aceptar descarga el Excel. (2026-12-15, 24f465f)
+- [x] **F4-3:** Prueba de actualización desde la 2.4.4 (menú con «2.4.4 ⟳ 2.5.0» y, tras actualizar, 2.5.0),
+  incluido el aviso de F4-4. Pruebas correctas. (2026-12-15, 24f465f)
 
 ## [ ] Fase posterior
 
