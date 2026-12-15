@@ -92,19 +92,19 @@ La consulta 1 (combinaciones agrupadas por producto) no se usa.
   un empleado sin acceso a Productos no puede descargar. (2026-12-15, cb19457)
 - [x] **F2-4:** Extra: la opción «Vaciar la cache de Prestashop» del módulo vacía también la caché de Symfony (rutas). (2026-12-15, e373acd)
 
-## [~] Fase 3: Generación del Excel
+## [x] Fase 3: Generación del Excel
 
-- [~] **F3-1:** Clase `src/ExportacionStock.php`: consulta de simples (con `% iva`). _Hecho y probado, pendiente de commit._
-- [~] **F3-2:** Consulta de combinaciones (con `% iva`). _Hecho y probado, pendiente de commit._
-- [~] **F3-3:** Generación del `.xlsx`: hojas `totales`, `simples` y `combinaciones`; cabeceras,
-  filas en rojo con stock negativo, fila de totales en cada hoja de detalle. _Hecho y probado, pendiente de commit._
-- [~] **F3-4:** Prueba con datos reales: totales que cuadran entre hojas, nombres con tildes y eñes,
-  stock 0 y negativo, combinaciones con coste propio y con coste 0, productos al 21 %, 10 % y sin regla. _Probado en remoto (exportaciones 11:43, 11:47 y 11:48), pendiente de commit._
+- [x] **F3-1:** Clase `src/ExportacionStock.php`: consulta de simples (con `% iva`). (2026-12-15, 960045d)
+- [x] **F3-2:** Consulta de combinaciones (con `% iva`). (2026-12-15, 960045d)
+- [x] **F3-3:** Generación del `.xlsx`: hojas `totales`, `simples` y `combinaciones`; cabeceras,
+  filas en rojo con stock negativo, fila de totales en cada hoja de detalle. (2026-12-15, 960045d)
+- [x] **F3-4:** Prueba con datos reales: totales que cuadran entre hojas, nombres con tildes y eñes,
+  stock 0 y negativo, combinaciones con coste propio y con coste 0, productos al 21 %, 10 % y sin regla. Probado en remoto (exportaciones 11:43, 11:47 y 11:48). (2026-12-15, 960045d)
 
-## [ ] Fase 4: Cierre de la 2.5.0
+## [~] Fase 4: Cierre de la 2.5.0
 
-- [ ] **F4-1:** `upgrade-2.5.0.php`: registra `displayDashboardToolbarIcons` y añade la clave al JSON si falta.
-- [ ] **F4-2:** Versión 2.5.0 en `sjboverrides.php`, CHANGELOG e «Info de módulo».
+- [~] **F4-1:** `upgrade-2.5.0.php`: registra `displayDashboardToolbarIcons`, añade la clave al JSON si falta y vacía la caché de Symfony (`Tools::clearSf2Cache()`) para que la ruta quede lista sin paso manual. _Hecho, pendiente de probar y commit._
+- [~] **F4-2:** Versión 2.5.0 en `sjboverrides.php`, CHANGELOG e «Info de módulo». _Hecho, pendiente de commit._
 - [ ] **F4-3:** Prueba de actualización desde la 2.4.4 (menú con «2.4.4 ⟳ 2.5.0» y, tras actualizar, 2.5.0).
 
 ## [ ] Fase posterior

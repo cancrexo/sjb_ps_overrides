@@ -23,12 +23,14 @@
         <h4><i class="icon-cogs"></i> {l s='Otras funciones' mod='sjboverrides'}</h4>
         <ul class="list-group">
             <li class="list-group-item"><strong>Sistema SJB de clientes / direcciones</strong>: sustituye los listados nativos del back-office por los de SJB (filtro de direcciones, invertir selección, acciones agrupadas, autocomplete de cliente al alta de dirección).</li>
+            <li class="list-group-item"><strong>Exportación de stock</strong>: con el interruptor activo, Catálogo > Productos (menú del engranaje) ofrece «Exportar stock (Excel)». Genera un .xlsx con las hojas totales, simples y combinaciones (importes sin IVA y % iva). Pueden usarlo los empleados con acceso a Productos.</li>
         </ul>
 
         <h4><i class="icon-anchor"></i> {l s='Hooks incluidos' mod='sjboverrides'}</h4>
         <ul class="list-group">
             <li class="list-group-item">Hook <strong>displayBackOfficeHeader</strong>: muestra la versión instalada del módulo junto al ítem de menú; si hay una actualización pendiente, muestra "instalada ⟳ nueva" en naranja.</li>
             <li class="list-group-item">Hook <strong>actionAdminControllerSetMedia</strong>: carga CSS/JS del back-office (listados SJB, autocomplete de direcciones, etc.).</li>
+            <li class="list-group-item">Hook <strong>displayDashboardToolbarIcons</strong>: añade la opción de exportar stock al menú del engranaje del listado de productos.</li>
         </ul>
     </div>
 </div>

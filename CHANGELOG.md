@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0
+- Exportación de stock a Excel desde Catálogo > Productos (menú del engranaje), activable desde la configuración del módulo.
+- Libro con tres hojas: totales, simples y combinaciones. Importes sin IVA, columna % iva y filas en rojo con stock negativo.
+- Pueden descargarlo los empleados con permiso de lectura en Productos, aunque no tengan acceso a la configuración del módulo.
+- «Vaciar la cache de Prestashop» del módulo vacía también la caché de Symfony.
+- El upgrade registra el hook nuevo y vacía la caché de Symfony.
+
 ## 2.4.4
 - Eliminado el hook actionOrderStatusPostUpdate: no se ejecutaba porque leía claves antiguas. La fecha de factura la asigna el override de OrderHistory.
 - Eliminadas las claves sueltas SJBOVERRIDE_ORDERHISTORY y SJBOVERRIDE_ORDERHISTORYSTATE (se borran al actualizar).
