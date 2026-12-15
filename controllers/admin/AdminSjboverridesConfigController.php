@@ -18,7 +18,7 @@ use \Sjboverrides\SJB_PSTools;
 
     public  $config;
 
-	public function __construct(   ){
+    public function __construct(   ){
 
         $this->bootstrap = true;  // Obviamente podes especificalo según controlador!!!
 
@@ -32,7 +32,7 @@ use \Sjboverrides\SJB_PSTools;
 
         $this->ucasename = str_ireplace(array('admin', 'controller'), '', get_class($this));
 
-	}
+    }
 
 
     public function setMedia($isNewTheme = false){
@@ -313,10 +313,10 @@ use \Sjboverrides\SJB_PSTools;
                         'type'     => 'switch',
                         'disabled' => $bloqueado,
                         'label'  => $this->l('OrderHistory'),
-                        'desc'   => sprintf('%1$s <strong>%2$s</strong> %3$s',
+                        'desc'   => sprintf('%1$s <strong>%2$s</strong>. %3$s',
                             $this->l('Hook para la gestión de'),
                             $this->l('Facturas'),
-                            $this->l('Se asigna la Fecha de factura cuado esta se genere y no con la fecha del pedido. Al activarlo se define la variable ') . '<b>' . $this->module::PREFIX . 'ESTADO_FACTURADO</b>.'
+                            $this->l('Se asigna la fecha de factura cuando esta se genera y no con la fecha del pedido.')
                         ),
                         'name'   => 'general_hookorderhistoryactive',
                         'values' => [
@@ -333,12 +333,10 @@ use \Sjboverrides\SJB_PSTools;
                         ],
                     ],
                     [
-                        'form_group_class' => 'grupo-estadofacturado ' . ((bool) \Configuration::get($this->module::PREFIX . 'ORDERHISTORY') ? '' : 'hidden'),
+                        'form_group_class' => 'grupo-estadofacturado ' . ((bool) $this->module->getSingleData('general', 'hook_order_history_active') ? '' : 'hidden'),
                         'type'             => 'select',                     // This is a <select> tag.
                         'label'            => $this->l('Estado facturado'), // The <label> for this <select> tag.
-                        'desc'             => sprintf(
-                            '%1$s <strong>%2$s</strong>.',
-                            $this->l('Define cuál es el estado FACTURADO necesario para asignar la fecha a la factura. Se asigna a la variable de config '), $this->module::PREFIX . 'ORDERHISTORYSTATE'),
+                        'desc'             => $this->l('Define cuál es el estado FACTURADO necesario para asignar la fecha a la factura.'),
 
                         'cols'             => 3,
                         'class'            => 'sjboverrides',

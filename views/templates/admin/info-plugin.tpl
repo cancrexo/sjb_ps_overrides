@@ -27,8 +27,7 @@
 
         <h4><i class="icon-anchor"></i> {l s='Hooks incluidos' mod='sjboverrides'}</h4>
         <ul class="list-group">
-            <li class="list-group-item">Hook <strong>actionOrderStatusPostUpdate</strong>: refuerza la fecha de factura al cambiar al estado facturado (complementa el override de OrderHistory).</li>
-            <li class="list-group-item">Hook <strong>displayBackOfficeHeader</strong>: muestra la versión del módulo junto al ítem de menú.</li>
+            <li class="list-group-item">Hook <strong>displayBackOfficeHeader</strong>: muestra la versión instalada del módulo junto al ítem de menú; si hay una actualización pendiente, muestra "instalada ⟳ nueva" en naranja.</li>
             <li class="list-group-item">Hook <strong>actionAdminControllerSetMedia</strong>: carga CSS/JS del back-office (listados SJB, autocomplete de direcciones, etc.).</li>
         </ul>
     </div>

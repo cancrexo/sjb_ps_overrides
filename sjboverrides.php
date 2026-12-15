@@ -32,7 +32,6 @@ class sjboverrides extends Module implements WidgetInterface
     protected $_hooks = [
         'actionAdminControllerSetMedia',
         'displayBackOfficeHeader',
-        'actionOrderStatusPostUpdate',
         // 'actionFrontControllerSetMedia',
         // 'actionFrontControllerInitAfter',
         // 'actionFrontControllerSetVariables'
@@ -71,11 +70,7 @@ class sjboverrides extends Module implements WidgetInterface
     public
         $config,
         $_loadedconfig,
-        $error, $valid, $path,
-        /** @var array listado auxiliar formularios legacy */
-        $list_imagesizes = [],
-        /** @var array listado auxiliar formularios legacy */
-        $list_order_state = [];
+        $error, $valid, $path;
 
     protected $_html = '';
     // distonto, uso array d claves que se leen con  Configuration::get(PREFIX . $clave)
@@ -104,7 +99,7 @@ class sjboverrides extends Module implements WidgetInterface
     public function __construct() {
         $this->name                   = 'sjboverrides';
         $this->tab                    = 'front_office_features';
-        $this->version                = '2.4.3';
+        $this->version                = '2.4.4';
         $this->need_instance          = 0;
         $this->author                 = 'Daniel Prol «Cancrexo» ';
         $this->ps_versions_compliancy = ['min' => '1.7.6', 'max' => _PS_VERSION_];
@@ -473,6 +468,9 @@ class sjboverrides extends Module implements WidgetInterface
         }
 
         \Configuration::deleteByName(self::PREFIX . 'general_config');
+        \Configuration::deleteByName(self::PREFIX . 'ORDERHISTORY');
+        \Configuration::deleteByName(self::PREFIX . 'ORDERHISTORYSTATE');
+        \Configuration::deleteByName(self::PREFIX . 'VERSION');
         PrestaShopLogger::addLog('delete general_config OK');
 
         // La llamada a parent::uninstall() ya se encarga de desregistrar los hooks.
@@ -558,111 +556,6 @@ class sjboverrides extends Module implements WidgetInterface
 
 
 
-    // Override imageManager **aproveitar
-    public function getFormImagesold(){
-        // Cargar imaxes disponibles
-
-        /*Tamaños de imaxe*/
-        $this->list_imagesizes = array();
-        $imagelist = ImageType::getImagesTypes(null, true); // $type = null, $order_by_size = false
-        // $this->list_imagesizes[] = array('id_image_type' => 0, 'name' => $this->l('No mostrar'));
-
-        foreach ($imagelist as $IL) {
-            $this->list_imagesizes[] = array(
-                'id_image_type' => (int) $IL['id_image_type'],
-                'name' => sprintf('%1$s (<em>%2$s x %3$s</em>)', $IL['name'], $IL['width'], $IL['height']),
-            );
-        }
-
-        $FORM =  [
-            'form' => [
-                'legend' => [
-                    'title' => $this->l('Imagenes'),
-                    'icon'  => 'icon-cog',
-                ],
-
-                'input'  => [
-
-                    [
-                        'type'   => 'switch',
-                        'label'  => $this->l('Imagenes chulas'),
-                        'desc'   => sprintf('%1$s <strong>%2$s</strong> %3$s',
-                            $this->l('Override de clase'),
-                            $this->l('Imagemanager'),
-                            $this->l('para recorte preciso de las imágenes. Se aplica a por defecto a las imagenes con nombre _sjb')
-                        ),
-
-                        'name'   => 'image_manager',
-
-                        'values' => [
-                            [
-                                'id'    => 'image_manager_on',
-                                'value' => 1,
-                                'label' => $this->l('On'),
-                            ],
-                            [
-                                'id'    => 'image_manager_off',
-                                'value' => 0,
-                                'label' => $this->l('Off'),
-                            ],
-                        ],
-                    ],
-                    // Mellox checboxes e si activas, pos a imaxe e ao lado un select co tipo de recorte
-                    // SJB_CROP_HARD, SJB_CROP_AXUSTAR, SJB_CROP_FIT, etc
-                    [
-                        'form_group_class' => 'grupo-imagemanager ' . ((bool) \Configuration::get(self::PREFIX . 'IMAGEMANAGER') ? '' : 'hidden'),
-                        'type'             => 'select',                     // This is a <select> tag.
-                        'label'            => $this->l('Imagenes adicionales a procesar'), // The <label> for this <select> tag.
-                        'desc'             => sprintf(
-                            '%1$s <strong>%2$s</strong>.',
-                            $this->l('Selecciona que tipo de miniaturas se procesarán de la misma forma '), static::PREFIX . 'ORDERHISTORYSTATE'),
-
-                        'cols'             => 3,
-                        'class'            => 'sjboverrides',
-                        'name'             => 'id_order_history_state', // The content of the 'id' attribute of the <select> tag.
-                        'options'          => [
-                            'id'    => 'id_order_state',
-                            'name'  => 'label',
-                            'query' => $this->list_order_state,
-                        ],
-                    ],
-                ],
-                'submit' => [
-                    'title' => $this->l('Save'),
-                    'name'  => 'sjbSubmitConfig',
-                    'class' => 'sjbsubmit btn btn-default pull-right',
-                ],
-            ],
-        ];
-
-        foreach($this->list_imagesizes as $item){
-            // Añadir html e xestionalo pot js e pista??elemetnos js por exemplo???
-        }
-
-
-        $FORM['form']['input'][]= [
-            'form_group_class' => 'grupo-imagemanager ' . ((bool) \Configuration::get(self::PREFIX . 'IMAGEMANAGER') ? '' : 'hidden'),
-            'type'             => 'select',                     // This is a <select> tag.
-            'label'            => $this->l('Imagenes adicionales a procesar'), // The <label> for this <select> tag.
-            'desc'             => sprintf(
-                '%1$s <strong>%2$s</strong>.',
-                $this->l('selecciona que tipo de miniaturas se procesarán de la misma forma '), static::PREFIX . 'ORDERHISTORYSTATE'),
-
-            'cols'             => 3,
-            'class'            => 'sjboverrides',
-            'name'             => 'id_order_history_state', // The content of the 'id' attribute of the <select> tag.
-            'options'          => [
-                'id'    => 'id_order_state',
-                'name'  => 'label',
-                'query' => $this->list_order_state,
-            ],
-        ];
-
-
-
-
-        return $FORM;
-    }
     /*
           _   _                   _
          | | | |   ___     ___   | | __  ___
@@ -707,21 +600,49 @@ class sjboverrides extends Module implements WidgetInterface
     }
 
     /**
-     * Estilo en línea: versión do módulo no menú (tipo <sup>), en todo o BO.
+     * Estilo en línea: versión instalada del módulo en el menú (tipo <sup>), en todo el BO. Si hay actualización pendiente: "instalada ⟳ subida" en naranja.
      *
      * @return string
      */
     public function hookDisplayBackOfficeHeader()
     {
-        $version = str_replace(['\\', '"'], ['\\\\', '\\"'], (string) $this->version);
+        // Clave en memoria. Consulta module solo si no coincide con la del código; se guarda solo cuando instalada = subida. Si hay pendiente, muestra "instalada ⟳ subida".
+        $pendiente = false;
+        $guardada = \Configuration::getGlobalValue(self::PREFIX . 'VERSION');
+        if ($guardada === $this->version) {
+            $mostrar = $guardada;
+        } else {
+            $instalada = '';
+            if ((int) $this->id) {
+                $instalada = Db::getInstance()->getValue(
+                    'SELECT `version` FROM `' . _DB_PREFIX_ . 'module` WHERE `id_module` = ' . (int) $this->id
+                );
+            }
+            if ($instalada === $this->version) {
+                \Configuration::updateGlobalValue(self::PREFIX . 'VERSION', $instalada);
+            }
+            if ($instalada && $instalada !== $this->version) {
+                $pendiente = true;
+                $mostrar = $instalada . ' ⟳ ' . $this->version;
+            } else {
+                if (!$instalada) {
+                    $instalada = $this->version;
+                }
+                $mostrar = $instalada;
+            }
+        }
+        $version = str_replace(['\\', '"'], ['\\\\', '\\"'], (string) $mostrar);
 
         return '<style id="sjboverrides-menu-version">'
+            . '#subtab-AdminSjboverridesConfig > a{position:relative;}'
             . '#subtab-AdminSjboverridesConfig > a::after{'
+            . 'position:absolute;'
             . 'content:"' . $version . '";'
-            . 'font-size:0.65em;'
+            . 'font-size:0.7em;'
             . 'font-weight:600;'
-            . 'margin-left:2px;'
-            . 'opacity:0.85;'
+            . 'right:15px;'
+            . 'opacity:' . ($pendiente ? '1' : '0.85') . ';'
+            . ($pendiente ? 'color:#fab000;' : '')
             . 'vertical-align:super;'
             . 'line-height:0;'
             . '}'
@@ -775,46 +696,6 @@ class sjboverrides extends Module implements WidgetInterface
 
 
     // Pasalom a widget
-    /**
-     * Grestionamos o feito de que rpestasgop asigna fecha da factura á fecha do pedidoUndocumented function
-     *
-     * Asignamos fecha da factura cando o pedido pasa o estado definido como FACTURADO
-     *
-     * @param [type] $params
-     * @return void
-     */
-    public function hookActionOrderStatusPostUpdate($params){
-        /*
-            $params array(
-            'newOrderStatus' => (object) OrderState,
-            'oldOrderStatus' => (object) OrderState,
-            'id_order' => (int) Order ID,
-            cart,
-            cookie,
-            altern
-            );
-            */
-
-        static::debug(__method__);
-
-        $ORDER_HISTORY = (bool) \Configuration::get(self::PREFIX . 'ORDERHISTORY');
-
-        if (! $ORDER_HISTORY) {
-            return;
-        }
-
-        $ESTADO_FACTURADO = (int) \Configuration::get(static::PREFIX . 'ORDERHISTORYSTATE');
-
-        $new_order_state_id = (int) $params['newOrderStatus']->id;
-
-        if ($new_order_state_id == $ESTADO_FACTURADO) {
-            $order               = new Order($params['id_order']);
-            $order->invoice_date = date('Y-m-d H:i:s');
-            $order->update();
-            \ShopUrl::resetMainDomainCache();
-            static::debug('Fecha asignada a factura');
-        }
-    }
 
     /*
             __        __  _       _                  _

@@ -153,7 +153,6 @@ SJB Overrides es un módulo avanzado para PrestaShop que extiende y mejora la fu
 ```php
 [
     'actionAdminControllerSetMedia'    => 'Recursos de administración',
-    'actionOrderStatusPostUpdate'      => 'Actualización de estados',
     'displayProductBuilder'            => 'Construcción de productos',
     'actionObjectManufacturerUpdate'   => 'Actualización de fabricantes'
 ]
