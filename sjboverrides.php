@@ -636,8 +636,16 @@ class sjboverrides extends Module implements WidgetInterface
             return '';
         }
 
+        // l() ya escapa HTML (ENT_COMPAT). Se decodifica para no duplicar el escapado en confirm().
+        $mensaje = htmlspecialchars_decode(
+            $this->l('Se exportará el stock de TODO el catálogo de la tienda, sin tener en cuenta los filtros del listado. Puede tardar unos segundos. ¿Continuar?'),
+            ENT_COMPAT
+        );
+        $onclick = 'return confirm(' . json_encode($mensaje, JSON_UNESCAPED_UNICODE) . ');';
+
         return '<a class="dropdown-item" id="sjb-exportar-stock" href="'
             . htmlspecialchars($url, ENT_QUOTES, 'UTF-8')
+            . '" onclick="' . htmlspecialchars($onclick, ENT_QUOTES, 'UTF-8')
             . '">' . $this->l('Exportar stock (Excel)') . '</a>';
     }
 

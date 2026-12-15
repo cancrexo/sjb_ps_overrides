@@ -103,11 +103,22 @@ La consulta 1 (combinaciones agrupadas por producto) no se usa.
 
 ## [~] Fase 4: Cierre de la 2.5.0
 
-- [~] **F4-1:** `upgrade-2.5.0.php`: registra `displayDashboardToolbarIcons`, añade la clave al JSON si falta y vacía la caché de Symfony (`Tools::clearSf2Cache()`) para que la ruta quede lista sin paso manual. _Hecho, pendiente de probar y commit._
-- [~] **F4-2:** Versión 2.5.0 en `sjboverrides.php`, CHANGELOG e «Info de módulo». _Hecho, pendiente de commit._
-- [ ] **F4-3:** Prueba de actualización desde la 2.4.4 (menú con «2.4.4 ⟳ 2.5.0» y, tras actualizar, 2.5.0).
+- [~] **F4-1:** `upgrade-2.5.0.php`: registra `displayDashboardToolbarIcons`, añade la clave al JSON si falta y vacía la caché de Symfony (`Tools::clearSf2Cache()`) para que la ruta quede lista sin paso manual. _Hecho y commiteado (6d0dfc9), pendiente de probar en F4-3._
+- [x] **F4-2:** Versión 2.5.0 en `sjboverrides.php`, CHANGELOG e «Info de módulo». (2026-12-15, 6d0dfc9)
+- [~] **F4-4:** Aviso de confirmación antes de exportar: «se exporta todo el stock de la tienda, sin tener
+  en cuenta los filtros del listado». Línea en el CHANGELOG 2.5.0, sin cambiar la versión.
+  _Hecho y probado (Cancelar no exporta; Aceptar descarga el Excel), pendiente de commit._
+- [ ] **F4-3:** Prueba de actualización desde la 2.4.4 (menú con «2.4.4 ⟳ 2.5.0» y, tras actualizar, 2.5.0),
+  incluido el aviso de F4-4.
 
 ## [ ] Fase posterior
 
-- [ ] **FP-1:** Columna con el nombre de la combinación (`GROUP_CONCAT` de `attribute_group_lang` y
-  `attribute_lang` en el idioma del contexto, con orden de grupos estable).
+- [ ] **FP-1:** Descripción de las combinaciones, configurable.
+  - [ ] Segundo switch en la sección «Exportación de stock», justo debajo del principal: «Incluir
+    descripción de las combinaciones». Solo se puede cambiar con la exportación activada (a decidir:
+    `disabled` con nota explicativa, como `hayOverrideAjeno()`, o JS que lo muestre u oculte).
+  - [ ] Clave nueva en el JSON de configuración, 0 por defecto, con su script `upgrade` en la versión
+    en que se haga.
+  - [ ] Columna en la hoja combinaciones, junto al nombre: «Color: Rojo, Talla: M» (`GROUP_CONCAT` de
+    `attribute_group_lang` y `attribute_lang` en el idioma del contexto, con orden de grupos estable).
+  - [ ] El `GROUP_CONCAT` solo se ejecuta si el switch está activado.
